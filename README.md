@@ -53,10 +53,12 @@ Backend runs on `http://localhost:5000` (or the `PORT` defined in `backend/.env`
 
 ## Task 2: Lazy Loading Bundle Size Measurement
 
-| Build Variant | Main JS Bundle File | Main JS Bundle Size | AgentPanel Chunk Size |
+| Build Variant | Main JS Bundle File | Main JS Bundle Size | AgentPanel Chunk |
 | :--- | :--- | :--- | :--- |
-| **Before** (`AgentPanel` statically imported) | _Pending measurement_ | _Pending_ | N/A |
-| **After** (`AgentPanel` via `React.lazy`) | _Pending measurement_ | _Pending_ | _Pending_ |
+| **Before** (`AgentPanel` statically imported) | `dist/assets/index-DF4CJw0a.js` | `176.28 kB` (`57.16 kB` gzip) | N/A (bundled inside main JS) |
+| **After** (`AgentPanel` via `React.lazy`) | `dist/assets/index-BSI_66h6.js` | `177.08 kB` (`57.55 kB` gzip) | `dist/assets/AgentPanel-CJYWr8ng.js` (`0.63 kB` / `0.41 kB` gzip) |
+
+> **Note:** On the first dynamic `import()`, Vite includes its small `__vitePreload` runtime helper (~1.4 kB) in the main entry chunk, while `AgentPanel` is split into its own `AgentPanel-CJYWr8ng.js` chunk that is only downloaded when `/agent` is visited.
 
 ---
 
